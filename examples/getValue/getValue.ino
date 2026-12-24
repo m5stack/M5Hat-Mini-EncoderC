@@ -9,7 +9,8 @@ int32_t last_value = 0;
 
 uint8_t i2c_address = 0;
 
-void page_get_encoder(void) {
+void page_get_encoder(void)
+{
     int32_t encoder_value = encoder.getEncoderValue();
     bool btn_status       = encoder.getButtonStatus();
     Serial.println(encoder_value);
@@ -44,12 +45,14 @@ void page_get_encoder(void) {
     canvas.pushSprite(0, 0);
 }
 
-void get_inc_value(void) {
+void get_inc_value(void)
+{
     int32_t inc_value = encoder.getIncrementValue();
     Serial.printf("Inc:%d", inc_value);
 }
 
-void setup() {
+void setup()
+{
     M5.begin();  // Init M5Stack.  初始化M5Stack
     encoder.begin(&Wire, MiniEncoderC_ADDR, 0, 26, 100000UL);
     canvas.setRotation(0);
@@ -59,7 +62,8 @@ void setup() {
     // encoder.setEncoderValue(0);
 }
 
-void loop() {
+void loop()
+{
     M5.update();
     if (M5.BtnA.wasPressed()) {
         get_inc_value();

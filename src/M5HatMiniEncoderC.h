@@ -14,7 +14,7 @@
 #define I2C_ADDRESS_REG      0xFF
 
 class M5HatMiniEncoderC {
-   private:
+private:
     uint8_t _addr;
     TwoWire* _wire;
     uint8_t _scl;
@@ -23,9 +23,8 @@ class M5HatMiniEncoderC {
     void writeBytes(uint8_t addr, uint8_t reg, uint8_t* buffer, uint8_t length);
     void readBytes(uint8_t addr, uint8_t reg, uint8_t* buffer, uint8_t length);
 
-   public:
-    bool begin(TwoWire* wire = &Wire, uint8_t addr = MiniEncoderC_ADDR,
-               uint8_t sda = 0, uint8_t scl = 26,
+public:
+    bool begin(TwoWire* wire = &Wire, uint8_t addr = MiniEncoderC_ADDR, uint8_t sda = 0, uint8_t scl = 26,
                uint32_t speed = 200000L);  // Default StickC Plus
     int32_t getEncoderValue();
     void setEncoderValue(int32_t value);

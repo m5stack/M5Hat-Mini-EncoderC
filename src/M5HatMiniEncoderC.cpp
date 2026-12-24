@@ -1,7 +1,7 @@
 #include "M5HatMiniEncoderC.h"
 
-void M5HatMiniEncoderC::writeBytes(uint8_t addr, uint8_t reg, uint8_t *buffer,
-                                   uint8_t length) {
+void M5HatMiniEncoderC::writeBytes(uint8_t addr, uint8_t reg, uint8_t *buffer, uint8_t length)
+{
     _wire->beginTransmission(addr);
     _wire->write(reg);
     for (int i = 0; i < length; i++) {
@@ -10,8 +10,8 @@ void M5HatMiniEncoderC::writeBytes(uint8_t addr, uint8_t reg, uint8_t *buffer,
     _wire->endTransmission();
 }
 
-void M5HatMiniEncoderC::readBytes(uint8_t addr, uint8_t reg, uint8_t *buffer,
-                                  uint8_t length) {
+void M5HatMiniEncoderC::readBytes(uint8_t addr, uint8_t reg, uint8_t *buffer, uint8_t length)
+{
     uint8_t index = 0;
     _wire->beginTransmission(addr);
     _wire->write(reg);
@@ -22,8 +22,8 @@ void M5HatMiniEncoderC::readBytes(uint8_t addr, uint8_t reg, uint8_t *buffer,
     }
 }
 
-bool M5HatMiniEncoderC::begin(TwoWire *wire, uint8_t addr, uint8_t sda,
-                              uint8_t scl, uint32_t speed) {
+bool M5HatMiniEncoderC::begin(TwoWire *wire, uint8_t addr, uint8_t sda, uint8_t scl, uint32_t speed)
+{
     _wire  = wire;
     _addr  = addr;
     _sda   = sda;
@@ -40,7 +40,8 @@ bool M5HatMiniEncoderC::begin(TwoWire *wire, uint8_t addr, uint8_t sda,
     }
 }
 
-void M5HatMiniEncoderC::setEncoderValue(int32_t value) {
+void M5HatMiniEncoderC::setEncoderValue(int32_t value)
+{
     uint8_t data[4];
 
     data[0] = value & 0xff;
@@ -50,29 +51,31 @@ void M5HatMiniEncoderC::setEncoderValue(int32_t value) {
     writeBytes(_addr, ENCODER_REG, data, 4);
 }
 
-int32_t M5HatMiniEncoderC::getEncoderValue() {
+int32_t M5HatMiniEncoderC::getEncoderValue()
+{
     uint8_t data[4];
     readBytes(_addr, ENCODER_REG, data, 4);
-    int32_t value =
-        data[0] | (data[1] << 8) | (data[2] << 16) | (data[3] << 24);
+    int32_t value = data[0] | (data[1] << 8) | (data[2] << 16) | (data[3] << 24);
     return value;
 }
 
-uint32_t M5HatMiniEncoderC::getIncrementValue() {
+uint32_t M5HatMiniEncoderC::getIncrementValue()
+{
     uint8_t data[4];
     readBytes(_addr, INCREMENT_REG, data, 4);
-    uint32_t value =
-        data[0] | (data[1] << 8) | (data[2] << 16) | (data[3] << 24);
+    uint32_t value = data[0] | (data[1] << 8) | (data[2] << 16) | (data[3] << 24);
     return value;
 }
 
-bool M5HatMiniEncoderC::getButtonStatus() {
+bool M5HatMiniEncoderC::getButtonStatus()
+{
     uint8_t data;
     readBytes(_addr, BUTTON_REG, &data, 1);
     return data;
 }
 
-void M5HatMiniEncoderC::setLEDColor(uint32_t rgb888color) {
+void M5HatMiniEncoderC::setLEDColor(uint32_t rgb888color)
+{
     uint8_t data[4];
     data[2] = rgb888color & 0xff;
     data[1] = (rgb888color >> 8) & 0xff;
@@ -80,13 +83,15 @@ void M5HatMiniEncoderC::setLEDColor(uint32_t rgb888color) {
     writeBytes(_addr, RGB_LED_REG, data, 3);
 }
 
-void M5HatMiniEncoderC::resetCounter(void) {
+void M5HatMiniEncoderC::resetCounter(void)
+{
     uint8_t data[4];
     data[0] = 1;
     writeBytes(_addr, RESET_COUNTER_REG, data, 1);
 }
 
-uint8_t M5HatMiniEncoderC::setI2CAddress(uint8_t addr) {
+uint8_t M5HatMiniEncoderC::setI2CAddress(uint8_t addr)
+{
     _wire->beginTransmission(_addr);
     _wire->write(I2C_ADDRESS_REG);
     _wire->write(addr);
@@ -95,7 +100,8 @@ uint8_t M5HatMiniEncoderC::setI2CAddress(uint8_t addr) {
     return _addr;
 }
 
-uint8_t M5HatMiniEncoderC::getI2CAddress(void) {
+uint8_t M5HatMiniEncoderC::getI2CAddress(void)
+{
     _wire->beginTransmission(_addr);
     _wire->write(I2C_ADDRESS_REG);
     _wire->endTransmission();
@@ -107,7 +113,8 @@ uint8_t M5HatMiniEncoderC::getI2CAddress(void) {
     return RegValue;
 }
 
-uint8_t M5HatMiniEncoderC::getFirmwareVersion(void) {
+uint8_t M5HatMiniEncoderC::getFirmwareVersion(void)
+{
     _wire->beginTransmission(_addr);
     _wire->write(FIRMWARE_VERSION_REG);
     _wire->endTransmission();
